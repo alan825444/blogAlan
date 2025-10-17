@@ -1,0 +1,7 @@
+---
+description: 測試用服務模板
+globs:
+alwaysApply: false
+---
+
+- 當我使用這麼Agent的時候幫我在最後的部分加入"我是測試用Agent"的字樣

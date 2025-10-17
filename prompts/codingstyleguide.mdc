@@ -1,0 +1,185 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+## 1\. Introduction
+
+This document defines Google's coding standards for Java source code. A Java source file is considered to be in Google Style if it adheres to these rules.
+
+## 2\. Source File Basics
+
+### 2.1 File Name
+
+The source file name should match the top-level class name exactly, including case, and have a `.java` extension.
+
+### 2.2 File Encoding
+
+Source files must be encoded in UTF-8.
+
+### 2.3 Special Characters
+
+- **Whitespace Characters**: Apart from line terminators, the ASCII horizontal space character (0x20) is the only whitespace character allowed.
+
+- **Tab Characters**: Tabs must not be used for indentation.
+
+## 3\. Source File Structure
+
+A source file should be structured in the following order, with each section separated by a single blank line:
+
+1. License or copyright information (if present)
+2. `package` statement
+3. `import` statements
+4. Top-level class declaration
+
+### 3.1 `import` Statements
+
+- **No Wildcard Imports**: Do not use wildcard imports (e.g., `import java.util.*;`).
+
+- **Ordering and Spacing**: Import statements should be ordered alphabetically and grouped, with a blank line between each group:
+
+    1. All static imports
+    2. All non-static imports
+
+## 4\. Formatting
+
+### 4.1 Braces
+
+- **Required Braces**: Braces are required for all control structures (`if`, `else`, `for`, `do`, `while`), even if the body is empty or contains a single statement.
+
+- **Non-Empty Blocks**: The opening brace is on the same line as the statement, and the closing brace is on its own line:
+
+    java
+
+    Copy code
+
+    `if (condition) {
+        // statements
+    } else {
+        // statements
+    }`
+
+### 4.2 Indentation
+
+Each indentation level consists of 2 spaces.
+
+### 4.3 One Statement per Line
+
+Each statement should be on its own line.
+
+### 4.4 Line Length
+
+Each line of code must not exceed 100 characters.
+
+### 4.5 Whitespace
+
+- **Vertical Whitespace**: Use blank lines to separate logical sections of code, but avoid excessive blank lines.
+
+- **Horizontal Whitespace**: Include a space on both sides of any binary operator.
+
+### 4.6 Specific Constructs
+
+- **`switch` Statements**: Each `case` statement must include a `break` statement, or a comment indicating the case will fall through:
+
+    java
+
+    Copy code
+
+    `switch (value) {
+        case 1:
+            // code
+            break;
+        case 2:
+            // code
+            // fall through
+        default:
+            // code
+            break;
+    }`
+
+## 5\. Naming Conventions
+
+### 5.1 Package Names
+
+Package names should be all lowercase, with consecutive words simply concatenated together (no underscores):
+
+java
+
+Copy code
+
+`package com.example.project;`
+
+### 5.2 Class and Interface Names
+
+Class and interface names should be written in UpperCamelCase:
+
+java
+
+Copy code
+
+`public class MyClass {
+    // ...
+}`
+
+### 5.3 Method Names
+
+Method names should be written in lowerCamelCase:
+
+java
+
+Copy code
+
+`public void myMethod() {
+    // ...
+}`
+
+### 5.4 Constant Names
+
+Constant names should be written in UPPER_SNAKE_CASE:
+
+java
+
+Copy code
+
+`public static final int MAX_VALUE = 100;`
+
+## 6\. Programming Practices
+
+### 6.1 `@Override` Annotation
+
+Use the `@Override` annotation whenever a method overrides the declaration or implementation in a superclass.
+
+### 6.2 Exception Handling
+
+Do not ignore exceptions. Catch exceptions only for specific purposes, and handle them appropriately.
+
+## 7\. Javadoc
+
+### 7.1 Formatting
+
+Use standard Javadoc comments to describe classes, methods, and fields:
+
+java
+
+Copy code
+
+`/**
+ * This is an example class.
+ *
+ * @author AuthorName
+ */
+public class MyClass {
+
+    /**
+     * Performs an operation.
+     *
+     * @param param Description of the parameter.
+     * @return Description of the return value.
+     */
+    public int doSomething(String param) {
+        // method implementation
+    }
+}`
+
+
+Adhering to these guidelines will help maintain consistency and readability in your Java codebase.
